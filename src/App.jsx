@@ -1,41 +1,38 @@
 import Counter from './counter';
 import Batsman from './Batsman';
-
+import Users from './users';
+import Friends from './friend';
 import './App.css'
+import { Suspense } from 'react';
+
+// const fetchUsers = fetch('https://jsonplaceholder.typicode.com/users')
+//   .then(response => response.json())
+//   .then(data => (data))
+
+const fetchFriend = fetch('https://jsonplaceholder.typicode.com/users')
+  .then(response => response.json())
+  .then(data => (data))
 
 
 function App() {
-  function handleClick() {
-    alert('Button clicked!')
-  }
-
-  const handleClick2 = () => {
-    alert('Button 2 clicked!')
-  }
-
-  const handleClick3 = (num) => {
-    const newNum = num + 5;
-    alert(`Button 3 clicked! New value: ${newNum}`)
-  }
-
 
 
   return (
     <div className="container">
       <h1>Vite + React</h1>
 
+      {/* <Suspense fallback={<div>Loading...</div>}>
+        <Users fetchUsers = {fetchUsers} />
+      </Suspense> */}
+
+      <Suspense fallback={<div>Loading friends...</div>}>
+        <Friends fetchFriend={fetchFriend} />
+      </Suspense>
+
       <Counter />
       <Batsman />
 
-      <button className="custom-button" onClick={handleClick}>
-        Click me
-      </button>
-      <button className="custom-button" onClick={handleClick2}>
-        Click me 2
-      </button>
-      <button className="custom-button" onClick={() => handleClick3(10)}>
-        Click me 3
-      </button>
+
     </div>
   )
 }
